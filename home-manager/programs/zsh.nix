@@ -2,7 +2,10 @@
 {
   programs.zsh = {
     enable = true;
-    autosuggestion.enable = true;
+    # 灰字补全提示（zsh-autosuggestions）关掉了：输入时背景里的暗色历史建议
+    # 会和 fcitx5 的候选词、以及 btop 那类 TUI 叠在一起，看着脏。
+    # 历史检索不受影响：historySubstringSearch 仍可用 ↑/↓ 做前缀搜索。
+    autosuggestion.enable = false;
     syntaxHighlighting.enable = true;
     historySubstringSearch.enable = true;
 

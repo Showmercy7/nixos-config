@@ -30,6 +30,9 @@
       inactive_border_color = theme.border;
       bell_border_color = theme.accent-yellow;
 
+      # 剪贴板：选中即写入系统剪贴板，复制不需要再按键
+      copy_on_select = "clipboard";
+
       # 标签栏
       active_tab_background = theme.accent;
       active_tab_foreground = theme.bg;
@@ -53,6 +56,14 @@
       color13 = theme.ansi-bright.magenta;
       color14 = theme.ansi-bright.cyan;
       color15 = theme.ansi-bright.white;
+    };
+
+    # 鼠标：右键单击粘贴。默认右键是"扩展选择"（press 时触发），
+    # 这里先把它清空，否则单击会先动一下选区再粘贴。
+    # 右键拖拽因此不再扩展选择，选择统一走左键。
+    mouseBindings = {
+      "right press" = "ungrabbed";
+      "right click" = "ungrabbed paste_from_clipboard";
     };
   };
 }
