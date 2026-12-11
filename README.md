@@ -61,31 +61,35 @@
 ### 日常维护
 
 ```console
-just check     # 只求值，最快
+just check     # 只求值，最快，改完先跑这个
 just build     # 构建到 result，不动系统
 just test      # 临时生效，重启回滚
 just rebuild   # 正式切换
-just update    # 更新 inputs（需要 git，见下）
+just update    # 更新 inputs（要求工作区干净）
 ```
 
-等价的裸命令：`sudo nixos-rebuild switch --flake /home/nix/Nixos/nixconfig#nixos`。
-`programs/zsh.nix` 里还有个 `rebuild` 别名，走的是 `.`，只在配置目录里有效。
+等价的裸命令：`sudo nixos-rebuild switch --flake path:/home/nix/Nixos/nixconfig#nixos`。
+
+**`path:` 前缀不能省，也不能写成 `.#nixos` 或裸路径。** 本目录是 git 仓库，这两种写法会被解析成 `git+file`，Nix 只复制 git 跟踪的文件；而 `pkgs/WorkBuddy.deb`（430MB，GitHub 单文件上限 100MB）被 `.gitignore` 排除，于是求值直接报 `Path 'pkgs/WorkBuddy.deb' ... is not tracked by Git`。显式 `path:` 走文件系统复制、不看 git，换 deb 也不用动 lock。`/etc/nixos/flake.nix` 那根软链解析后也是绝对路径，同样不受影响。
 
 ### 回滚
 
 开机菜单选上一代（`systemd-boot` 限 5 代），或 `sudo nixos-rebuild switch --rollback`。
 
-### 还缺的一样：git
+### git 仓库
 
-目录不是 git 仓库，所以 `just update` 里的 `--commit-lock-file` 会失败，改坏了只能靠 `archive/` 和系统代回滚。要补：
+远端 `https://github.com/Showmercy7/nixos-config`，分支 `main`。提交身份写在仓库本地配置里（`Showmercy7 <Showmercy7@users.noreply.github.com>`），没有动全局 gitconfig。
+
+`.gitignore` 只排除四类：`pkgs/WorkBuddy.deb`、`/result*`、`.direnv/`、编辑器垃圾。`archive/` 里的历史快照是跟踪的（只有 7KB）。
+
+**克隆到新机器后要先补 deb**，否则 workbuddy 那一步求值就会停：
 
 ```console
-cd /home/nix/Nixos/nixconfig
-printf 'pkgs/WorkBuddy.deb\nresult\nresult-*\n.direnv/\n' > .gitignore
-git init && git add -A && git commit -m 'baseline'
+# 从 workbuddy.cn 下载 Linux deb，放到：
+/home/nix/Nixos/nixconfig/pkgs/WorkBuddy.deb
 ```
 
-顺序不能反：430MB 的 `pkgs/WorkBuddy.deb` 必须先被 ignore，否则会进 git 历史。
+版本号对不上时改 `pkgs/workbuddy.nix` 里的 `version`。
 
 ## 归档（archive/）
 

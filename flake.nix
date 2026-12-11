@@ -26,9 +26,17 @@
       theme = import ./nixos/theme.nix;
     in
     {
+      # `import nixpkgs` 而不是 legacyPackages：legacyPackages 不带 config，
+      # workbuddy 是 unfree 包，`nix flake check` / `nix build .#workbuddy` 会拒绝求值。
+      # 系统侧不受影响（nixos/configuration.nix 里另设了 allowUnfree）。
       packages = forAllSystems (
         system:
-        import ./pkgs { pkgs = nixpkgs.legacyPackages.${system}; }
+        import ./pkgs {
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        }
       );
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
