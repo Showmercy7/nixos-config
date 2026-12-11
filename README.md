@@ -54,9 +54,11 @@
 
 `/home/nix/Nixos/nixconfig`，也就是本目录；目录里只有活文件，历史件都在 `archive/`。
 
-`/etc/nixos` 里只留一根软链 `flake.nix -> /home/nix/Nixos/nixconfig/flake.nix`。所以 `sudo nixos-rebuild switch` **不带参数也能用**：nixos-rebuild-ng 会先找 `/etc/nixos/flake.nix`，解析软链后取父目录作为 flake 路径（`nixos_rebuild/models.py` 的 `Flake.from_arg`，注释里写明 "It can be a symlink to the actual flake"）。
+`/etc/nixos` 里留了一根软链 `flake.nix -> /home/nix/Nixos/nixconfig/flake.nix`。它的作用是让 `nixos-rebuild` 认出这台机器走 flake 而不是 `/etc/nixos/configuration.nix`（`nixos_rebuild/models.py` 的 `Flake.from_arg`，注释写明 "It can be a symlink to the actual flake"）。
 
-之所以不用"转发 flake"（`inputs.inner.url = "path:..."` 那种壳子）：`path:` 输入会把自己的 lock 钉在旧内容上，改了配置可能不生效；而 `path:` 指向软链目录会直接报 `is a symlink`。软链是 ng 官方支持的那条路。
+**但软链救不回"不带参数的命令"。** `nixos-rebuild` 顺着软链拿到的是裸路径 `/home/nix/Nixos/nixconfig`，而裸路径在 git 仓库里会被解析成 `git+file`，只复制 git 跟踪的文件 → 看不到被 ignore 的 deb，实测报 `Path 'pkgs/WorkBuddy.deb' ... is not tracked by Git`。所以不带参数的 `sudo nixos-rebuild switch` / `nixos-rebuild build` 会失败，这是"目录同时是 git 仓库 + 有一个 430MB 不能入库的输入"的必然结果，不是配置写错了。
+
+也试过"转发 flake"（`inputs.inner.url = "path:..."` 那种壳子）：拒绝，因为 `path:` 输入会把自己的 lock 钉在旧内容上，改了配置可能不生效；`path:` 指向软链目录则直接报 `is a symlink`。
 
 ### 日常维护
 
@@ -70,7 +72,9 @@ just update    # 更新 inputs（要求工作区干净）
 
 等价的裸命令：`sudo nixos-rebuild switch --flake path:/home/nix/Nixos/nixconfig#nixos`。
 
-**`path:` 前缀不能省，也不能写成 `.#nixos` 或裸路径。** 本目录是 git 仓库，这两种写法会被解析成 `git+file`，Nix 只复制 git 跟踪的文件；而 `pkgs/WorkBuddy.deb`（430MB，GitHub 单文件上限 100MB）被 `.gitignore` 排除，于是求值直接报 `Path 'pkgs/WorkBuddy.deb' ... is not tracked by Git`。显式 `path:` 走文件系统复制、不看 git，换 deb 也不用动 lock。`/etc/nixos/flake.nix` 那根软链解析后也是绝对路径，同样不受影响。
+**`path:` 前缀不能省，也不能写成 `.#nixos` 或裸路径。** 本目录是 git 仓库，这些写法会被解析成 `git+file`，Nix 只复制 git 跟踪的文件；而 `pkgs/WorkBuddy.deb`（430MB，GitHub 单文件上限 100MB）被 `.gitignore` 排除，于是求值直接报 `Path 'pkgs/WorkBuddy.deb' ... is not tracked by Git`。显式 `path:` 走文件系统复制、不看 git，换 deb 也不用动 lock。
+
+不要用 `git add -N pkgs/WorkBuddy.deb` 来"修好"裸命令（这是 Nix 报错里的建议）：那条路能让裸路径看见 deb，但 `git status` 会永远挂着一个新增文件，任何一次 `git add -A` / `git commit -a` 都会把 430MB 塞进提交。
 
 ### 回滚
 
