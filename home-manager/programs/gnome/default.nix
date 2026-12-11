@@ -20,7 +20,6 @@
         "firefox.desktop"
         "kitty.desktop"
         "workbuddy.desktop"
-        "org.gnome.Console.desktop"
       ];
     };
 

@@ -40,6 +40,12 @@
       inactive_tab_background = theme.bg-alt;
       inactive_tab_foreground = theme.muted;
 
+      # 中文改由 Sarasa Mono SC 渲染。Maple Mono NF CN 的 CJK 字形虽然宽度正好
+      # 是 2 个单元格（1200/600），但左边距有 195（约 16%），字被缩在中间，
+      # 中文之间看起来比英文空。Sarasa Mono SC 同为 2:1，左边距只有 96（约 9.6%）。
+      # 英文和 Nerd Font 图标仍走 Maple Mono NF CN。
+      symbol_map = "U+3000-U+303F,U+3040-U+30FF,U+3400-U+4DBF,U+4E00-U+9FFF,U+F900-U+FAFF,U+FF00-U+FFEF Sarasa Mono SC";
+
       # ANSI 16 色：color0-7 取 theme.ansi，color8-15 取 theme.ansi-bright
       color0 = theme.ansi.black;
       color1 = theme.ansi.red;

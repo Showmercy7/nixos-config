@@ -4,10 +4,11 @@
     ./fonts.nix
   ];
 
-  # 同类软件只留一个：终端 → GNOME Console，监视器 → btop，音频 → GNOME Music。
+  # 同类软件只留一个：终端 → kitty，监视器 → btop，音频 → GNOME Music。
   # 这里剔掉的是 GNOME 模块默认塞进来的重复项和用不上的应用。
   environment.gnome.excludePackages = with pkgs; [
     # 同类重复
+    gnome-console # 终端，留 kitty
     decibels # 音频播放器，留 gnome-music
     gnome-system-monitor # 图形化监视器，留 btop
     # 被动带入且用不上
@@ -25,7 +26,7 @@
     xserver = {
       enable = true;
       xkb.layout = "us";
-      # xterm 是 xserver 默认带的兜底终端，已有 GNOME Console 就不需要了
+      # xterm 是 xserver 默认带的兜底终端，已有 kitty 就不需要了
       excludePackages = [ pkgs.xterm ];
     };
 
