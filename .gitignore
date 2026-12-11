@@ -1,0 +1,27 @@
+# ---- WorkBuddy 安装包（430MB）----
+# GitHub 单文件硬上限 100MB，这个 deb 进不了仓库，只能留在工作区。
+#
+# 代价：本目录一旦是 git 仓库，`.#nixos` / `.` 这类相对路径的 flake 引用会走
+# git+file，Nix 只复制 git 跟踪的文件，看不到这个被 ignore 的 deb
+# → workbuddy 构建时报 "path ... does not exist"。
+#
+# 所以本仓库的日常命令统一用绝对路径的 path: 形式（Justfile 已按此写）：
+#   nixos-rebuild switch --flake path:/home/nix/Nixos/nixconfig#nixos
+# path: 走的是文件系统复制，不看 .gitignore，deb 能被看到。
+# /etc/nixos/flake.nix 那根软链解析后也是绝对路径，同样不受影响。
+#
+# 换 WorkBuddy 版本：替换 pkgs/WorkBuddy.deb + 改 pkgs/workbuddy.nix 里的 version。
+pkgs/WorkBuddy.deb
+
+# ---- 构建产物 ----
+/result
+/result-*
+
+# ---- direnv ----
+.direnv/
+
+# ---- 编辑器与系统垃圾 ----
+*~
+*.swp
+*.swo
+.DS_Store

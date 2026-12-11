@@ -1,0 +1,49 @@
+/* 右侧指示器统一节奏（对应 GNOME 51 gnome-shell-dark.css）
+
+   默认值的毛病：
+     #panel .panel-button { -natural-hpadding: 12px }        ← 每个按钮左右各 12px
+     .system-status-icon { margin: 0 4px }                   ← 每个系统图标再加 4px 外边距
+     #panel .panel-button .panel-status-indicators-box { spacing: 4px }
+   系统图标挤在同一排里（4+4+4 ≈ 12px 间隔），第三方托盘图标却是独立按钮（12+12 = 24px），
+   两种节奏对不上，看着像两块。
+
+   这里把节奏收到一套：
+   1) 状态图标那一排（含搬进来的托盘图标）统一 spacing 8px；
+   2) 图标自带的 4px 外边距清零，间距只由 spacing 决定；
+   3) 搬进来的托盘按钮去掉内边距/边框/胶囊背景，宽度就等于图标本身。 */
+
+#panel .panel-button {
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 4px;
+}
+
+#panel .panel-button .panel-status-indicators-box {
+  spacing: 8px;
+}
+
+#panel .panel-status-indicators-box > .system-status-icon {
+  margin: 0;
+  padding: 0;
+}
+
+/* 搬进状态图标盒子的第三方按钮（wbtray 类加在它的 St.Bin 容器上） */
+#panel .wbtray .panel-button,
+#panel .panel-button.wbtray {
+  -natural-hpadding: 0px;
+  -minimum-hpadding: 0px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* 托盘图标自己可能带内边距（输入法那个是指标，不是图标），一并清零 */
+#panel .wbtray .system-status-icon {
+  margin: 0;
+  padding: 0;
+}
+
+#panel .wbtray .panel-button:hover,
+#panel .panel-button.wbtray:hover {
+  background: none;
+  box-shadow: none;
+}

@@ -1,0 +1,7 @@
+{
+  "uuid": "wb-panel-tweak@nixos.local",
+  "name": "Top Bar Spacing Tweak",
+  "description": "收紧顶部栏状态图标间距，让第三方托盘图标与系统状态图标连成一组",
+  "shell-version": ["51"],
+  "version": 1
+}
