@@ -18,7 +18,7 @@
 | `nixos/desktop/fonts.nix` | 字体栈（Inter / JetBrains Mono / Source Han / Noto / Sarasa） | 同 |
 | `home-manager/home.nix` | Home Manager 入口（用户名 `nix`） | 同 |
 | `home-manager/packages.nix` | 用户级软件（nixbook 的个人应用清单保留为注释） | 同 |
-| `home-manager/programs/` | git / zsh / ssh / rime / gnome(dconf)，开关在 `modules-enables.nix` | 同 |
+| `home-manager/programs/` | git / kitty / zsh / ssh / rime / gnome(dconf)，开关在 `modules-enables.nix` | 同 |
 | `overlays/default.nix` + `pkgs/` | 自定义包入口，`workbuddy` 走 `callPackage` | 同 |
 
 ## 相对 nixbook 的改动（都有原因，不是漏做）
@@ -110,7 +110,7 @@ just update    # 更新 inputs（要求工作区干净）
 
 - **登录界面从 lightdm 换成 GDM**，用原来的 `nix` 密码登录。
 - **`~/.config/bspwm`、polybar/eww 那套 rice 不再被使用**，文件原样保留，没删。
-- Home Manager 接管 kitty / alacritty / fcitx5-rime / git / ssh 配置。已存在的同名文件会被重命名成 `*.bak`（`backupFileExtension = "bak"`），不会静默覆盖。
+- Home Manager 接管 kitty / fcitx5-rime / git / ssh 配置。kitty 的配色和字体全由 `nixos/theme.nix` 生成，`~/.config/kitty/kitty.conf` 是 store 软链，改它会被下次切换覆盖；要改外观就改 `theme.nix`。已存在的同名文件会被重命名成 `*.bak`（`backupFileExtension = "bak"`），不会静默覆盖。
 - 雾凇拼音会铺到 `~/.local/share/fcitx5/rime`，**原来的用户词库目录会变成 `rime.bak`**。词库要带走的话切完拷回去。
 - 想回滚：开机菜单选上一代，或 `sudo nixos-rebuild switch --rollback`。
 - `system.stateVersion` 与 `home.stateVersion` 都保持 `26.11`，没有跟着 nixbook 降级。

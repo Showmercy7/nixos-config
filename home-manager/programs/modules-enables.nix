@@ -7,6 +7,7 @@
 {
   enable = {
     git = true;
+    kitty = true;
     rime = true;
     ssh = true;
     zsh = true;
