@@ -3,6 +3,10 @@
 # 不 include ~/.config/kitty/current-theme.conf（那份是 gruvbox 时代的残留，
 # 和 Koru Fern 调色板不是一套）。改 theme.nix 就能重刷终端外观。
 #
+# 鼠标保持 kitty 默认：左键选择、右键扩展选择、Ctrl+Shift+C/V 复制粘贴。
+# Linux 版 kitty 没有右键上下文菜单（menu_map 只对 macOS 全局菜单栏生效），
+# 想要"右键弹 Copy/Paste 小框"只能用 GNOME 系终端。
+#
 # gnome/default.nix 里的 Dock 收藏项 kitty.desktop 和 Super+B 的
 # `kitty --class dashboard -e btop` 都依赖这里把 kitty 装进 profile。
 { theme, ... }:
@@ -30,9 +34,6 @@
       inactive_border_color = theme.border;
       bell_border_color = theme.accent-yellow;
 
-      # 剪贴板：选中即写入系统剪贴板，复制不需要再按键
-      copy_on_select = "clipboard";
-
       # 标签栏
       active_tab_background = theme.accent;
       active_tab_foreground = theme.bg;
@@ -56,14 +57,6 @@
       color13 = theme.ansi-bright.magenta;
       color14 = theme.ansi-bright.cyan;
       color15 = theme.ansi-bright.white;
-    };
-
-    # 鼠标：右键单击粘贴。默认右键是"扩展选择"（press 时触发），
-    # 这里先把它清空，否则单击会先动一下选区再粘贴。
-    # 右键拖拽因此不再扩展选择，选择统一走左键。
-    mouseBindings = {
-      "right press" = "ungrabbed";
-      "right click" = "ungrabbed paste_from_clipboard";
     };
   };
 }
