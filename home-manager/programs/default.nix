@@ -39,5 +39,17 @@ in
     vim.enable = true;
   };
 
+  # gvim 不是独立软件：vim-full 里的 gvim 只是指向 vim 的软链，
+  # 靠 argv[0] 决定开终端还是 GTK 窗口，两者共用同一个二进制和 51 MB 包。
+  # 所以这里不动包（关 GUI 体积不减反丢 xterm_clipboard），只用 XDG 的
+  # Hidden 机制把 GVim 的菜单项标记为删除，应用列表里只留 Vim。
+  xdg.dataFile."applications/gvim.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=GVim
+    Hidden=true
+    NoDisplay=true
+  '';
+
   # GNOME 用户层配置（dconf、扩展、壁纸）在 ./gnome/，始终导入。
 }
