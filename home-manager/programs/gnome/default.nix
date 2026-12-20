@@ -8,7 +8,7 @@
         "AlphabeticalAppGrid@stuarthayhurst"
         "appindicatorsupport@rgcjonas.gmail.com"
         "caffeine@patapon.info"
-        "hidetopbar@mathieu.bidon.ca"
+        "dash-to-panel@jderose9.github.com"
         "just-perfection-desktop@just-perfection"
         "kimpanel@kde.org"
         "launch-new-instance@gnome-shell-extensions.gcampax.github.com"
@@ -69,28 +69,34 @@
       show-indicator = "only-active";
     };
 
-    # ---- 顶栏：平时不存在，碰顶才出来 ----
-    # koru 原设计是"没有常驻 bar"，状态信息按需开 btop 看。
-    # GNOME 顶栏是 shell 核心组件删不掉，所以让它始终隐藏：
-    # enable-intellihide=false 表示不依赖"有没有窗口"，一律收起；
-    # mouse-sensitive=true 保留鼠标碰顶部滑出，方便临时看时间/音量。
-    # show-in-overview=false：按 Super 进 overview 时也不再冒出来，
-    # 否则一按 Super 屏幕顶上就多一条条，破坏干净的观感。
-    "org/gnome/shell/extensions/hidetopbar" = {
-      enable-intellihide = false;
-      mouse-sensitive = true;
-      mouse-sensitive-fullscreen-window = true;
-      hot-corner = false;
-      show-in-overview = false;
+    # ---- 底部任务栏：Dash to Panel（KDE Plasma 那种类 Windows 的任务栏）----
+    # 它把 GNOME 顶栏整体搬到底部：贴底满宽、方形图标、运行中的程序带下划线、
+    # 左下"显示应用程序"、右侧托盘时钟。顶栏搬走后顶部自然就没有 bar 了，
+    # 所以 hidetopbar / user-theme / blur-my-shell 全部移除，不再需要。
+    "org/gnome/shell/extensions/dash-to-panel" = {
+      panel-position = "BOTTOM";   # 贴底（KDE 默认位置）
+      panel-size = 40;             # KDE Plasma 默认面板高度 40px
+      show-favorites = true;       # 收藏应用常驻
+      show-running-apps = true;    # 运行中的应用也显示
+      group-apps = true;           # 同一应用多个窗口合并成一个图标（Windows/KDE 风格）
+      dot-position = "BOTTOM";     # 运行指示器在图标下方
+      dot-style-focused = "METRO"; # 下划线式指示器，不是圆点
+      dot-style-unfocused = "METRO";
+      show-activities-button = true;  # 左下角"显示应用程序"按钮
+      intellihide = false;         # 常驻不自动隐藏
+      appicon-style = "NORMAL";    # 方形图标，不是圆形
+      appicon-padding = 4;
+      appicon-margin = 8;
+      animate-appicon-hover = false;
     };
 
-    # 就算滑出来也尽量薄、尽量少：去掉 activities 文字、无障碍菜单、
-    # 键盘布局、通知圆点，高度压到 28px。0 表示"不干预系统默认"。
+    # just-perfection 不碰任务栏高度/元素（交给 dash-to-panel 管），
+    # 只保留系统菜单等与任务栏无关的精简项。0 表示"不干预系统默认"。
     "org/gnome/shell/extensions/just-perfection" = {
-      panel-size = 28;
-      panel-icon-size = 16;
-      panel-button-padding-size = 4;
-      panel-indicator-padding-size = 4;
+      panel-size = 0;
+      panel-icon-size = 0;
+      panel-button-padding-size = 0;
+      panel-indicator-padding-size = 0;
       activities-button = false;
       accessibility-menu = false;
       keyboard-layout = false;
@@ -150,7 +156,7 @@
       adw-gtk3
       appindicator
       caffeine
-      hide-top-bar
+      dash-to-panel
       just-perfection
       kimpanel
       libnotify
