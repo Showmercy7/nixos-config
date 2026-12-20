@@ -9,6 +9,7 @@
         "appindicatorsupport@rgcjonas.gmail.com"
         "caffeine@patapon.info"
         "dash-to-panel@jderose9.github.com"
+        "status-area-horizontal-spacing@mathematical.coffee.gmail.com"
         "just-perfection-desktop@just-perfection"
         "kimpanel@kde.org"
         "launch-new-instance@gnome-shell-extensions.gcampax.github.com"
@@ -69,6 +70,18 @@
       show-indicator = "only-active";
     };
 
+    # ---- 托盘紧凑化：借鉴 NextKDE 的 18px 统一图标 + 6px 间距 ----
+    # 状态区间距收紧到 6px（对应 NextKDE SysTray 的 spacing: 6）。
+    "org/gnome/shell/extensions/status-area-horizontal-spacing" = {
+      hpadding = 6;
+    };
+
+    # 第三方托盘图标统一 18px + 紧凑模式，跟系统状态图标尺寸一致。
+    "org/gnome/shell/extensions/appindicator" = {
+      icon-size = 18;
+      compact-mode-enabled = true;
+    };
+
     # ---- 底部任务栏：Dash to Panel（KDE Plasma 那种类 Windows 的任务栏）----
     # 它把 GNOME 顶栏整体搬到底部：贴底满宽、方形图标、运行中的程序带下划线、
     # 左下"显示应用程序"、右侧托盘时钟。顶栏搬走后顶部自然就没有 bar 了，
@@ -88,6 +101,8 @@
       appicon-padding = 4;
       appicon-margin = 8;
       animate-appicon-hover = false;
+      tray-padding = 2;            # 托盘项间距收紧（默认 -1 偏松）
+      status-icon-padding = 2;     # 系统状态图标间距收紧
     };
 
     # just-perfection 不碰任务栏高度/元素（交给 dash-to-panel 管），
@@ -157,6 +172,7 @@
       appindicator
       caffeine
       dash-to-panel
+      status-area-horizontal-spacing
       just-perfection
       kimpanel
       libnotify
