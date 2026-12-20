@@ -10,6 +10,7 @@
         "caffeine@patapon.info"
         "dash-to-panel@jderose9.github.com"
         "status-area-horizontal-spacing@mathematical.coffee.gmail.com"
+        "tray-drawer@igorcardosoy"
         "just-perfection-desktop@just-perfection"
         "kimpanel@kde.org"
         "launch-new-instance@gnome-shell-extensions.gcampax.github.com"
@@ -81,6 +82,10 @@
       icon-size = 18;
       compact-mode-enabled = true;
     };
+
+    # tray-drawer（托盘抽屉）无 dconf 键：它是纯行为扩展，图标的收纳状态
+    # 存在用户文件里（~/.config/tray-drawer），由中键点击/拖动图标决定，
+    # 不在这里配置。面板右侧会出现一个 ▼ 按钮，点开是收起的图标。
 
     # ---- 底部任务栏：Dash to Panel（KDE Plasma 那种类 Windows 的任务栏）----
     # 它把 GNOME 顶栏整体搬到底部：贴底满宽、方形图标、运行中的程序带下划线、
@@ -173,6 +178,7 @@
       caffeine
       dash-to-panel
       status-area-horizontal-spacing
+      tray-drawer
       just-perfection
       kimpanel
       libnotify
